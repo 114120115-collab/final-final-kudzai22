@@ -2,253 +2,1647 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Story Beyond the Door — Anime Character Audio Gallery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Anime Character Audio Gallery">
+<meta name="theme-color" content="#161834">
+<meta name="format-detection" content="telephone=no">
+<title>Anime Character Audio Gallery | Portal Art Room</title>
+<meta name="description" content="Step through a virtual door into an interactive gallery featuring 31 anime and cartoon characters, each brought to life with its own audio description. Curated by Kudzai D Kayenda.">
+<link rel="apple-touch-icon" href="cover%20image.jpeg">
+<link rel="icon" type="image/jpeg" href="cover%20image.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; }
+  /* ==========================================================================
+     CSS CUSTOM PROPERTIES — tweak colors, spacing, and type here
+     ========================================================================== */
+  :root {
+    --bg: #161834;
+    --bg-deep: #0f1126;
+    --panel: rgba(255, 255, 255, 0.04);
+    --panel-border: rgba(110, 231, 249, 0.18);
+    --indigo: #4A4E91;
+    --indigo-dark: #3a3e73;
+    --cyan: #6EE7F9;
+    --gold: #F6C177;
+    --white: #F0F2FF;
+    --text: #F0F2FF;
+    --text-muted: #b8c2e8;
+    --text-dim: #8b94c8;
+    --accent: #6EE7F9;
+    --success: #4ade80;
+    --radius: 14px;
+    --radius-lg: 28px;
+    --shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.35);
+    --transition: 0.5s ease;
+    --font-heading: 'Cinzel', serif;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  /* ==========================================================================
+     RESET & BASE
+     ========================================================================== */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
   body {
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
     line-height: 1.6;
-    color: #1a1a2e;
-    background: #f4f7fb;
-    margin: 0;
-    padding: 0;
+    overflow-x: hidden;
   }
+
+  a { color: var(--cyan); text-decoration: none; transition: color 0.2s ease; }
+  a:hover { color: var(--white); }
+
+  img { max-width: 100%; display: block; }
+
   .container {
-    max-width: 900px;
+    width: 100%;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 24px;
   }
-  header {
-    background: linear-gradient(135deg, #16213e 0%, #0f3460 60%, #1a1a2e 100%);
-    color: #fff;
-    padding: 60px 20px 40px;
-    text-align: center;
-  }
-  header h1 {
-    margin: 0 0 12px;
-    font-size: 2.2rem;
-    font-weight: 700;
-  }
-  header .tagline {
-    font-size: 1.1rem;
-    opacity: 0.9;
-    max-width: 700px;
-    margin: 0 auto 20px;
-    font-style: italic;
-  }
-  .live-link {
-    display: inline-block;
-    margin-top: 18px;
+
+  /* Skip to content — WCAG requirement */
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--bg);
     padding: 10px 20px;
-    background: #e94560;
-    color: #fff;
-    text-decoration: none;
-    border-radius: 6px;
     font-weight: 600;
-    transition: background 0.2s;
+    font-family: var(--font-display);
+    z-index: 9999;
+    border-radius: 0 0 8px 8px;
+    transition: top 0.3s ease;
+    box-shadow: var(--shadow);
   }
-  .live-link:hover { background: #c42e4e; }
-  .live-link:visited { color: #fff; }
 
-  section {
-    background: #fff;
-    margin: 30px 0;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(15, 52, 96, 0.08);
+  .skip-link:focus { top: 1rem; }
+
+  /* ==========================================================================
+     FOCUS RINGS — visible keyboard focus (WCAG AA)
+     ========================================================================== */
+  :focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 3px;
   }
-  h2 {
-    font-size: 1.5rem;
-    margin-top: 0;
-    color: #0f3460;
-    border-bottom: 2px solid #e94560;
-    padding-bottom: 10px;
-    display: inline-block;
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 2px;
   }
-  h3 { color: #16213e; margin-top: 24px; }
-  table { width: 100%; border-collapse: collapse; margin-top: 16px; }
-  th, td {
-    border: 1px solid #ddd;
-    padding: 10px 12px;
-    text-align: left;
+
+  /* ==========================================================================
+     STICKY GLASSMORPHIC NAVIGATION
+     ========================================================================== */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(22, 24, 52, 0.85);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border-bottom: 1px solid var(--panel-border);
+    transition: transform 0.3s ease;
+  }
+
+  .site-header .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+  }
+
+  .logo-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--cyan));
+    box-shadow: 0 0 18px var(--gold);
+  }
+
+  .logo-text span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  /* Nav links */
+  .primary-nav ul {
+    display: flex;
+    gap: 26px;
+    list-style: none;
+    align-items: center;
+  }
+
+  .primary-nav a {
+    color: var(--white);
+    font-weight: 500;
     font-size: 0.95rem;
+    padding: 8px 0;
+    position: relative;
   }
-  th { background: #0f3460; color: #fff; }
-  tr:nth-child(even) { background: #f8fafc; }
-  ol { padding-left: 22px; }
-  li { margin-bottom: 8px; }
 
-  .creator-card {
+  .primary-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--cyan);
+    transition: width 0.3s ease;
+  }
+
+  .primary-nav a:hover::after,
+  .primary-nav a:focus-visible::after { width: 100%; }
+
+  /* CTA button in nav */
+  .nav-cta {
+    background: linear-gradient(135deg, var(--cyan), #3bbfd2);
+    color: var(--bg);
+    border: none;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 0 24px rgba(110, 231, 249, 0.45);
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+
+  .nav-cta:hover { transform: translateY(-2px); filter: brightness(1.1); }
+  .nav-cta:active { transform: translateY(0); }
+
+  /* Hamburger */
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 1001;
+  }
+
+  .hamburger {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .nav-toggle[aria-expanded="true"] .hamburger:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .nav-toggle[aria-expanded="true"] .hamburger:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] .hamburger:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* ==========================================================================
+     HERO — PORTAL TO ANOTHER WORLD
+     ========================================================================== */
+  .hero {
+    position: relative;
+    padding: 110px 0 100px;
+    overflow: hidden;
+    background: radial-gradient(60% 60% at 50% 0%, rgba(74, 78, 145, 0.18), transparent 60%),
+                radial-gradient(80% 80% at 100% 100%, rgba(246, 193, 119, 0.1), transparent 60%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(var(--cyan) 1px, transparent 1px),
+      radial-gradient(var(--gold) 1px, transparent 1px);
+    background-size: 40px 40px, 60px 60px;
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero .container { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr; gap: 46px; align-items: center; }
+
+  .hero-kicker {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-kicker::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+  }
+
+  .hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.05;
+    margin: 14px 0 20px;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--white) 0%, var(--cyan) 45%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.45));
+  }
+
+  .hero p.tagline {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 560px;
+    margin-bottom: 32px;
+  }
+
+  .creator-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border: 1px solid var(--panel-border);
+    border-radius: 50px;
+    background: var(--panel);
+    backdrop-filter: blur(8px);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-bottom: 34px;
+  }
+
+  .creator-badge strong { color: var(--white); font-weight: 600; }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 26px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), #eaa65a);
+    color: var(--bg);
+    box-shadow: 0 0 28px rgba(246, 193, 119, 0.55);
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+  .btn-secondary {
+    background: var(--panel);
+    color: var(--white);
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(8px);
+  }
+
+  .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* Portal frame around cover image */
+  .portal-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 420px;
+    min-height: 300px;
+  }
+
+  .portal-border {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+    padding: 6px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--cyan) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+    animation: portalPulse 5s ease-in-out infinite;
+  }
+
+  @keyframes portalPulse {
+    0%, 100% { opacity: 0.9; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.03); }
+  }
+
+  .portal-glow {
+    position: absolute;
+    inset: -14px;
+    border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+    background: linear-gradient(135deg, rgba(110, 231, 249, 0.35), rgba(246, 193, 119, 0.35));
+    filter: blur(22px);
+    opacity: 0.7;
+    z-index: 0;
+    animation: portalGlow 6s ease-in-out infinite alternate;
+  }
+
+  @keyframes portalGlow {
+    from { transform: scale(0.9); opacity: 0.6; }
+    to { transform: scale(1.1); opacity: 0.9; }
+  }
+
+  .cover-frame {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 380px;
+    height: 380px;
+    border-radius: 48% 48% 42% 42% / 52% 52% 48% 48%;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.25);
+    background: var(--bg-deep);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .cover-frame img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+
+  .cover-fallback {
+    position: absolute; inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 14px;
+    background: linear-gradient(135deg, var(--indigo-dark), var(--indigo));
+    color: var(--white);
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 0.9rem;
+  }
+
+  .fallback-arch {
+    width: 120px; height: 160px;
+    border: 4px solid var(--cyan);
+    border-bottom: none;
+    border-radius: 60px 60px 0 0;
+    box-shadow: 0 0 24px var(--cyan);
+    position: relative;
+  }
+
+  .fallback-arch::after {
+    content: ''; position: absolute; inset: 0;
+    border: 2px solid var(--gold);
+    border-bottom: none;
+    border-radius: 56px 56px 0 0;
+    opacity: 0.8;
+  }
+
+  /* Stat strip */
+  .stat-strip {
     display: flex;
     gap: 20px;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid var(--panel-border);
     flex-wrap: wrap;
-    align-items: center;
-    background: #eef2f7;
-    padding: 20px;
-    border-radius: 10px;
   }
-  .creator-card div { flex: 1; min-width: 200px; }
-  .creator-card strong { color: #0f3460; }
 
-  .qr-section {
+  .stat-item { flex: 1; min-width: 130px; }
+  .stat-number {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    color: var(--cyan);
+    display: block;
+  }
+  .stat-label { font-size: 0.82rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.14em; }
+
+  /* Floating particles */
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--white);
+    border-radius: 50%;
+    opacity: 0.45;
+    animation: floatParticle linear infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @keyframes floatParticle {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    20% { opacity: 0.6; }
+    80% { opacity: 0.4; }
+    100% { transform: translateY(-120px) translateX(40px); opacity: 0; }
+  }
+
+  /* ==========================================================================
+     SECTION COMMON
+     ========================================================================== */
+  section { padding: 90px 0; }
+
+  .section-header {
     text-align: center;
-    padding: 30px;
-    background: #fff;
+    max-width: 700px;
+    margin: 0 auto 60px;
+  }
+
+  .section-kicker {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    color: var(--white);
+  }
+
+  .section-header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.revealed { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  /* ==========================================================================
+     ABOUT THE GALLERY
+     ========================================================================== */
+  #about { background: linear-gradient(180deg, transparent, rgba(246,193,119,0.03)); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 46px;
+    align-items: start;
+  }
+
+  .about-text h3 {
+    font-family: var(--font-heading);
+    font-size: 1.7rem;
+    margin-bottom: 18px;
+    color: var(--white);
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    font-size: 1.08rem;
+    margin-bottom: 22px;
+    line-height: 1.7;
+  }
+
+  .feature-card {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    padding: 26px;
+    margin-bottom: 18px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .feature-card:hover { transform: translateY(-4px); border-color: var(--cyan); }
+
+  .feature-icon {
+    width: 46px; height: 46px;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(15, 52, 96, 0.08);
-    margin: 30px 0;
+    background: linear-gradient(135deg, var(--cyan), #3bbfd2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    box-shadow: 0 0 18px rgba(110, 231, 249, 0.4);
+    font-size: 1.3rem;
   }
-  .qr-section h2 { margin-top: 0; }
-  .qr-image {
-    margin: 16px auto;
-    border: 6px solid #fff;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    max-width: 260px;
+
+  .feature-card h4 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    color: var(--white);
   }
-  .qr-url {
-    word-break: break-all;
-    font-family: monospace;
-    background: #f4f7fb;
-    padding: 12px;
-    border-radius: 6px;
-    margin-top: 12px;
+
+  .feature-card p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* ==========================================================================
+     FEATURED HIGHLIGHTS
+     ========================================================================== */
+  #highlights { background: var(--bg-deep); }
+
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .highlight-card {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+    overflow: hidden;
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+  }
+
+  .highlight-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 20px 40px rgba(246, 193, 119, 0.18);
+  }
+
+  .highlight-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--cyan));
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+    transform-origin: left;
+  }
+
+  .highlight-card:hover::before { transform: scaleX(1); }
+
+  .highlight-badge {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: inline-block;
+  }
+
+  .highlight-card blockquote {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    color: var(--white);
+    font-style: normal;
+    margin: 0 0 16px;
+    line-height: 1.5;
+  }
+
+  .highlight-card p.more {
     font-size: 0.9rem;
-    color: #0f3460;
+    color: var(--text-dim);
+    margin: 0;
   }
 
-  .credits {
-    font-size: 0.85rem;
-    color: #666;
-    border-top: 1px solid #eee;
-    padding-top: 16px;
-    margin-top: 30px;
-  }
-  .credits a { color: #0f3460; text-decoration: underline; }
+  /* ==========================================================================
+     HOW TO ENTER — TIMELINE
+     ========================================================================== */
+  #how-to { position: relative; }
 
-  footer {
+  .timeline {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 60px 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 48px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--cyan), var(--gold));
+    opacity: 0.5;
+  }
+
+  .timeline-step {
+    position: relative;
+    padding-left: 90px;
+    margin-bottom: 52px;
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: all 0.8s ease;
+  }
+  .timeline-step.revealed { opacity: 1; transform: translateX(0); }
+
+  .step-number {
+    position: absolute; left: 0; top: 0;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--indigo), var(--indigo-dark));
+    border: 2px solid var(--cyan);
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(110, 231, 249, 0.35);
+    z-index: 2;
+  }
+
+  .step-content h4 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+
+  .step-content p {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .device-callout {
+    margin-top: 56px;
+    background: linear-gradient(135deg, rgba(74,78,145,0.25), rgba(246,193,119,0.1));
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-lg);
+    padding: 30px;
     text-align: center;
+    backdrop-filter: blur(12px);
+  }
+
+  .device-callout h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .device-callout p {
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  /* ==========================================================================
+     ACCESS HUB — QR + LINKS
+     ========================================================================== */
+  #access-hub { background: var(--bg-deep); }
+
+  .access-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px;
+    align-items: center;
+  }
+
+  .access-panel {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-lg);
+    padding: 40px 32px;
+    backdrop-filter: blur(16px);
+  }
+
+  .access-panel h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--white);
+  }
+
+  .launch-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+
+  .url-display {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    color: var(--cyan);
+    word-break: break-all;
+  }
+
+  .qr-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .qr-frame {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    border: 4px solid var(--panel-border);
+    border-radius: 20px;
+    background: rgba(0,0,0,0.4);
+    overflow: hidden;
+    box-shadow: inset 0 0 40px rgba(110,231,249,0.12), 0 0 30px rgba(110, 231, 249, 0.25);
+    margin: 0 auto;
+  }
+
+  .qr-img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+
+  .qr-fallback {
+    position: absolute; inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(135deg, var(--indigo-dark), var(--indigo));
+    color: var(--white);
     padding: 30px 20px;
-    color: #666;
+    text-align: center;
+  }
+
+  .qr-pattern {
+    width: 140px; height: 140px;
+    background: #0a0c1a;
+    border: 2px solid var(--cyan);
+    border-radius: 6px;
+    box-shadow: 0 0 24px rgba(110,231,249,0.35);
+    opacity: 0.95;
+    background-image:
+      linear-gradient(var(--cyan) 8px, transparent 8px),
+      linear-gradient(90deg, var(--cyan) 8px, transparent 8px);
+    background-size: 20px 20px;
+    background-blend-mode: screen;
+  }
+
+  .qr-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: var(--gold);
+  }
+
+  .qr-url {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    color: var(--cyan);
+    word-break: break-all;
+  }
+
+  .instructions {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--bg-deep);
+    border: 1px solid var(--success);
+    color: var(--white);
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    z-index: 2000;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* ==========================================================================
+     FAQ ACCORDION
+     ========================================================================== */
+  #faq { max-width: 820px; margin: 0 auto; }
+
+  .faq-item {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+  }
+
+  .faq-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    background: transparent;
+    border: none;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .faq-button:hover { background: rgba(255,255,255,0.04); }
+
+  .faq-button[aria-expanded="true"] { background: rgba(110,231,249,0.08); }
+
+  .faq-icon {
+    width: 24px; height: 24px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    transition: transform 0.3s ease;
+  }
+  .faq-button[aria-expanded="true"] .faq-icon { transform: rotate(45deg); }
+
+  .faq-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    padding: 0 24px;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+  .faq-button[aria-expanded="true"] + .faq-panel {
+    max-height: 400px;
+    padding: 0 24px 20px;
+  }
+
+  /* ==========================================================================
+     FOOTER
+     ========================================================================== */
+  footer {
+    background: var(--bg-deep);
+    border-top: 1px solid var(--panel-border);
+    padding: 70px 0 40px;
+    color: var(--text-dim);
     font-size: 0.9rem;
   }
 
-  @media (max-width: 600px) {
-    header h1 { font-size: 1.6rem; }
-    section { padding: 20px; }
-    th, td { font-size: 0.85rem; padding: 8px 10px; }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .footer-brand .logo { margin-bottom: 16px; display: inline-block; }
+  .footer-brand p { line-height: 1.7; margin-bottom: 16px; }
+
+  .footer-credits h4 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  .footer-credits ul { list-style: none; }
+  .footer-credits li { margin-bottom: 10px; }
+
+  .footer-credits a { color: var(--cyan); text-decoration: underline; }
+
+  .back-to-top {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--cyan));
+    color: var(--bg);
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 28px rgba(246,193,119,0.45);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.35s ease;
+    z-index: 500;
+  }
+
+  .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+
+  /* ==========================================================================
+     MOBILE & TOUCH OPTIMIZATIONS (iOS Safari, Android Chrome)
+     ========================================================================== */
+  button, a, [role="button"] {
+    -webkit-tap-highlight-color: rgba(110, 231, 249, 0.2);
+    touch-action: manipulation;
+  }
+
+  /* Ensure all touch targets are at least 44x44px (WCAG 2.1 AA) */
+  .btn, .nav-cta, .nav-toggle, .faq-button, .back-to-top, #copy-btn {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  /* Prevent iOS Safari from zooming on double-tap */
+  input, textarea, select, button {
+    touch-action: manipulation;
+    font-size: 16px;
+  }
+
+  /* Hero CTA buttons stack nicely on mobile and stay large */
+  .hero-actions {
+    flex-direction: column !important;
+    gap: 14px !important;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 16px 24px;
+    font-size: 1.05rem;
+  }
+
+  /* QR frame centers and scales on mobile */
+  .qr-frame {
+    max-width: 100%;
+    width: 260px !important;
+    height: 260px !important;
+    margin: 0 auto;
+  }
+
+  /* URL display is readable and selectable on mobile */
+  .url-display {
+    font-size: 0.8rem;
+    padding: 14px 16px;
+    text-align: center;
+  }
+
+  /* Timeline steps are easy to tap on mobile */
+  .timeline-step {
+    padding-left: 70px;
+  }
+
+  .step-number {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+    left: 0;
+    top: 2px;
+  }
+
+  /* FAQ buttons are large tap targets */
+  .faq-button {
+    padding: 18px 20px;
+    font-size: 1rem;
+  }
+
+  /* Stat strip items stack on very small screens */
+  .stat-item {
+    min-width: 110px;
+    text-align: center;
+  }
+
+  /* ==========================================================================
+     RESPONSIVE
+     ========================================================================== */
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 34px; }
+    .access-grid { grid-template-columns: 1fr; gap: 30px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+    .timeline::before { left: 42px; }
+    .timeline-step { padding-left: 82px; }
+    .step-number { width: 42px; height: 42px; font-size: 1.2rem; left: 0; top: 2px; }
+  }
+
+  @media (max-width: 640px) {
+    .nav-toggle { display: flex; }
+    .primary-nav {
+      position: absolute;
+      top: 72px;
+      left: 0; right: 0;
+      background: rgba(15, 17, 38, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--panel-border);
+      flex-direction: column;
+      align-items: stretch;
+      padding: 24px;
+      gap: 0;
+      display: none;
+      box-shadow: var(--shadow);
+    }
+    .primary-nav.open { display: flex; }
+    .primary-nav ul { flex-direction: column; gap: 0; align-items: stretch; }
+    .primary-nav li { border-bottom: 1px solid var(--panel-border); }
+    .primary-nav a { display: block; padding: 16px; }
+    .nav-cta { width: 100%; text-align: center; justify-content: center; }
+    .hero .container { gap: 32px; }
+    .portal-visual { height: 340px; }
+    .cover-frame { max-width: 300px; height: 300px; }
+    section { padding: 64px 0; }
+    .btn { width: 100%; justify-content: center; }
+    .hero-actions { flex-direction: column; gap: 12px; }
+  }
+
+  /* Reduced motion — accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    .particle { display: none !important; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="container">
-    <h1>A Story Beyond the Door</h1>
-    <p class="tagline">An interactive 3D anime character audio gallery — 31 characters, 31 voice-guided portraits.</p>
-    <a href="https://114120115-collab.github.io/FINAL-GALLA-kudzai/" class="live-link" target="_blank" rel="noopener">Open Live Experience</a>
-  </div>
-</header>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-<div class="container">
-  <section id="about">
-    <h2>About the Creator</h2>
-    <div class="creator-card">
-      <div><strong>Department:</strong> Foreign Language and Literature</div>
-      <div><strong>Name:</strong> Kudzai D Kayenda</div>
-      <div><strong>Student ID:</strong> 114120115</div>
+  <header class="site-header" id="site-header">
+    <div class="header-inner container">
+      <a href="#hero" class="logo" aria-label="Anime Character Audio Gallery — Portal Art Room home">
+        <span class="logo-mark"></span>
+        <span class="logo-text">Portal Art Room<br><span>Anime Character Audio Gallery</span></span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle main navigation menu">
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav">
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#highlights">Highlights</a></li>
+          <li><a href="#how-to">How to Enter</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#credits">Credits</a></li>
+          <li>
+            <a href="https://114120115-collab.github.io/FINAL-GALLA-kudzai/" class="btn nav-cta" target="_blank" rel="noopener">Enter the Portal</a>
+          </li>
+        </ul>
+      </nav>
     </div>
-  </section>
+  </header>
 
-  <section id="about-gallery">
-    <h2>About the Portal Art Room</h2>
-    <p>Welcome to the <strong>Portal Art Room</strong> — an interactive 3D exhibition where 31 anime and cartoon characters come together under one roof.</p>
-    <p>Created as a fun, immersive way to explore visual storytelling, the gallery turns any floor into a doorway to another world. Instead of scrolling through flat images on a screen, visitors physically step inside the room, move freely around the walls, and discover 31 curated character portraits at their own pace.</p>
-    <p>Every artwork is paired with an <strong>audio description</strong> introducing the character, making the experience feel like a personal guided tour. Put on your headphones, place the portal, and step inside to see — and hear — your favorite characters in a whole new way.</p>
-    <p><em>Featured paintings: "Keep your voice down — you've just stumbled into a top-secret sanctuary!" and "Lock on target. You're staring down the barrel with Killy — a lone,"</em></p>
-  </section>
+  <main id="main">
 
-  <section id="how-to">
-    <h2>How to Use</h2>
-    <ol>
-      <li>Open the experience link on your phone and allow camera access.</li>
-      <li>Point the phone at a textured floor, sweep slowly for 2–3 seconds, then tap the floor to place the door.</li>
-      <li>Walk through the door into the gallery.</li>
-      <li>Tap a painting to hear its audio guide; tapping another stops the last one.</li>
-      <li>Walking back out stops the audio; tap <strong>Reset</strong> to place the door somewhere else.</li>
-    </ol>
-    <p><strong>Recommended device:</strong> iPhone (Safari) or Android (Chrome). Sound on; headphones recommended.</p>
-  </section>
+    <!-- HERO -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-content reveal reveal-delay-1">
+          <span class="hero-kicker">Step Through the Door</span>
+          <h1 id="hero-heading">Anime Character Audio Gallery</h1>
+          <p class="tagline">Step through a virtual door into an interactive gallery featuring 31 anime and cartoon characters, each brought to life with its own audio description.</p>
 
-  <section id="gallery">
-    <h2>Gallery Inventory</h2>
-    <p>The gallery contains <strong>31 character portraits</strong>, each with a paired audio guide.</p>
-    <table>
-      <thead>
-        <tr><th>#</th><th>Portrait Image</th><th>Audio Guide</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>1</td><td>images 1.jpeg</td><td>TTS audio (Natasha / WilliamMultilingual)</td></tr>
-        <tr><td>2</td><td>images 2.jpeg / sukuna image 2.jpg</td><td>sukuna image 2 audio.mp3</td></tr>
-        <tr><td>3</td><td>images 3.jpeg / sukuna vs gojo image 3.jpeg</td><td>sukuna vs gojo audio 3.mp3</td></tr>
-        <tr><td>4</td><td>images 4.jpeg / sukuna death image 4.jpeg</td><td>sukuna death audio 4.mp3</td></tr>
-        <tr><td>5</td><td>images 5.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>6</td><td>images 6.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>7</td><td>images 7.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>8</td><td>images 8.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>9</td><td>images 9.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>10</td><td>images 10.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>11</td><td>images 11.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>12</td><td>images 12.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>13</td><td>images 13.jpeg / Image13.jpg</td><td>TTS audio</td></tr>
-        <tr><td>14</td><td>images 14.jpeg / Image14.jpg</td><td>TTS audio</td></tr>
-        <tr><td>15</td><td>images 15.jpeg / Image15.jpg / images. 15.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>16</td><td>images 16.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>17</td><td>images 17.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>18</td><td>images 18.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>19</td><td>images 19.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>20</td><td>images 20.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>21</td><td>images 21.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>22</td><td>images 22.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>23</td><td>images 23.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>24</td><td>images 24.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>25</td><td>images 25.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>26</td><td>images 26.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>27</td><td>images 27.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>28</td><td>images 28.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>29</td><td>images 29.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>30</td><td>images 30.jpeg</td><td>TTS audio</td></tr>
-        <tr><td>31</td><td>images 31.jpeg</td><td>TTS audio</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Cover image:</strong> Gemini_Generated_Image_3dc911f55d0daebb.jpeg</p>
-    <p><strong>TTS voices:</strong> Microsoft Azure TTSOL en-AU Natasha (female) and en-AU WilliamMultilingual (male).</p>
-  </section>
+          <div class="creator-badge">
+            <strong>Curated by Kudzai D Kayenda</strong>
+            · Foreign Language and Literature · ID: 114120115
+          </div>
 
-  <section id="qr" class="qr-section">
-    <h2>Experience URL &amp; QR Code</h2>
-    <p>Scan the QR code or tap the link below to open the gallery on your phone.</p>
-    <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2F114120115-collab.github.io%2FFINAL-GALLA-kudzai%2F" alt="QR code for gallery URL" class="qr-image">
-    <div class="qr-url">https://114120115-collab.github.io/FINAL-GALLA-kudzai/</div>
-    <p><a href="https://114120115-collab.github.io/FINAL-GALLA-kudzai/" class="live-link" style="margin-top:14px;">Open Live Experience →</a></p>
-  </section>
+          <div class="hero-actions">
+            <a href="https://114120115-collab.github.io/FINAL-GALLA-kudzai/" class="btn btn-primary" target="_blank" rel="noopener">
+              <span>▶</span> Open AR Experience
+            </a>
+            <button class="btn btn-secondary" type="button" onclick="document.getElementById('how-to').scrollIntoView({behavior:'smooth'})">
+              How to Use
+            </button>
+          </div>
+        </div>
 
-  <section id="credits" class="credits">
-    <h2>Credits</h2>
-    <ul>
-      <li><strong>Gallery 3D model:</strong> "Art Gallery" by ALLrounder18 (CGTrader) — <a href="https://www.cgtrader.com/designers/allrounder18" target="_blank" rel="noopener">https://www.cgtrader.com/designers/allrounder18</a></li>
-      <li><strong>Character portraits &amp; audio:</strong> Kudzai D Kayenda</li>
-      <li><strong>TTS voices:</strong> Microsoft Azure TTSOL (en-AU Natasha, en-AU WilliamMultilingual)</li>
-      <li><strong>3D scenes:</strong> Blender (portal-tap-kudzai artroom.blend), exported as GLB (portal-tap-kudzai 2artroom.glb)</li>
-    </ul>
-    <p><strong>Page language:</strong> English &nbsp;|&nbsp; <strong>Cover image:</strong> assets/cover.jpg → Gemini_Generated_Image_3dc911f55d0daebb.jpeg</p>
-  </section>
-</div>
+        <div class="hero-visual reveal reveal-delay-2">
+          <div class="portal-visual">
+            <div class="portal-border"></div>
+            <div class="portal-glow"></div>
+            <div class="cover-frame">
+              <img id="cover-img" src="cover%20image.jpeg" alt="Cover image for the Portal Art Room — a fantasy doorway into an anime character gallery" loading="eager" decoding="async">
+              <div id="cover-fallback" class="cover-fallback">
+                <div class="fallback-arch"></div>
+                <span class="missing-text">Cover image loading…<br>Add <code>cover image.jpeg</code> next to index.html</span>
+              </div>
+            </div>
+          </div>
 
-<footer>
-  &copy; 2026 Kudzai D Kayenda — Foreign Language and Literature, Student ID 114120115. Portal Art Room Anime Character Audio Gallery.
-</footer>
+          <div class="stat-strip">
+            <div class="stat-item"><span class="stat-number">31</span><span class="stat-label">Character Portraits</span></div>
+            <div class="stat-item"><span class="stat-number">1</span><span class="stat-label">Audio-Guided Tour</span></div>
+            <div class="stat-item"><span class="stat-number">0</span><span class="stat-label">App Required</span></div>
+            <div class="stat-item"><span class="stat-number">1</span><span class="stat-label">WebAR Portal</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">About the Gallery</span>
+          <h2 id="about-heading">Welcome to my Portal Art Room</h2>
+          <p>An interactive 3D exhibition where 31 anime and cartoon characters come together under one roof.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal reveal-delay-1">
+            <h3>A doorway to another world</h3>
+            <p>Welcome to my Portal Art Room—an interactive 3D exhibition where 31 anime and cartoon characters come together under one roof. Created as a fun, immersive way to explore visual storytelling, the gallery turns any floor into a doorway to another world. Instead of scrolling through flat images on a screen, visitors physically step inside the room, move freely around the walls, and discover 31 curated character portraits at their own pace.</p>
+            <p>Every single artwork is paired with an audio description introducing the character, making the experience feel like a personal guided tour. Put on your headphones, place the portal, and step inside to see—and hear—your favorite characters in a whole new way.</p>
+          </div>
+
+          <div class="feature-cards reveal reveal-delay-2">
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true">🎨</div>
+              <h4>Visual Storytelling</h4>
+              <p>31 curated character portraits arranged in an explorable 3D gallery room.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true">🔊</div>
+              <h4>Personal Audio Guide</h4>
+              <p>Voice narration for every artwork — tap a painting to hear its character description.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" aria-hidden="true">🚪</div>
+              <h4>Step Inside AR</h4>
+              <p>Place a portal on your floor with your phone camera and walk through it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section id="highlights" aria-labelledby="highlights-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Featured Highlights</span>
+          <h2 id="highlights-heading">A Glimpse Inside the Portal</h2>
+          <p>Teasers from the gallery — launch the experience to discover all 31 characters.</p>
+        </div>
+
+        <div class="highlights-grid">
+          <article class="highlight-card reveal reveal-delay-1">
+            <span class="highlight-badge">Featured #1</span>
+            <blockquote>"Keep your voice down—you’ve just stumbled into a top-secret sanctuary!"</blockquote>
+          </article>
+          <article class="highlight-card reveal reveal-delay-2">
+            <span class="highlight-badge">Featured #2</span>
+            <blockquote>"Lock on target. You’re staring down the barrel with Killy—a lone wanderer on a mission."</blockquote>
+          </article>
+          <article class="highlight-card reveal reveal-delay-3" style="cursor:default;">
+            <span class="highlight-badge">And 29 More</span>
+            <blockquote>Characters waiting inside the gallery.</blockquote>
+            <p class="more">Launch the portal to meet them all.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO ENTER -->
+    <section id="how-to" aria-labelledby="howto-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Visitor Guide</span>
+          <h2 id="howto-heading">How to Enter the Portal</h2>
+          <p>Follow these steps to step into the gallery on your phone.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-step reveal reveal-delay-1">
+            <span class="step-number">1</span>
+            <div class="step-content">
+              <h4>Open the experience</h4>
+              <p>Open the experience link on your phone and allow camera access when prompted.</p>
+            </div>
+          </div>
+          <div class="timeline-step reveal reveal-delay-2">
+            <span class="step-number">2</span>
+            <div class="step-content">
+              <h4>Place the door</h4>
+              <p>Point the phone at a textured floor, sweep slowly for 2–3 seconds, then tap the floor to place the door.</p>
+            </div>
+          </div>
+          <div class="timeline-step reveal reveal-delay-3">
+            <span class="step-number">3</span>
+            <div class="step-content">
+              <h4>Walk through</h4>
+              <p>Step through the portal door into the gallery room.</p>
+            </div>
+          </div>
+          <div class="timeline-step reveal reveal-delay-1">
+            <span class="step-number">4</span>
+            <div class="step-content">
+              <h4>Listen to the art</h4>
+              <p>Tap a painting to hear its audio guide; tapping another stops the last one.</p>
+            </div>
+          </div>
+          <div class="timeline-step reveal reveal-delay-2">
+            <span class="step-number">5</span>
+            <div class="step-content">
+              <h4>Exit &amp; reset</h4>
+              <p>Walking back out stops the audio; tap Reset to place the door somewhere else.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="device-callout reveal reveal-delay-3">
+          <h3>Recommended Device</h3>
+          <p>iPhone (Safari) or Android (Chrome), sound on; headphones are best.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCESS HUB -->
+    <section id="access-hub" aria-labelledby="access-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Access from Desktop</span>
+          <h2 id="access-heading">Launch on Your Phone</h2>
+          <p>Copy the link or scan the QR code to open the WebAR experience.</p>
+        </div>
+
+        <div class="access-grid">
+          <!-- QR Code featured first (front and center) -->
+          <div class="qr-panel reveal reveal-delay-1">
+            <div class="qr-card">
+              <h3 style="text-align:center; margin-bottom:16px; font-family:var(--font-heading); color:var(--white);">Scan to Enter</h3>
+              <div class="qr-frame">
+                <img id="qr-img" src="qrcode_443922242_d9690a271254f886cc0929213b657b0b.png" alt="QR code linking to the WebAR experience" class="qr-img" loading="eager" decoding="async">
+                <div id="qr-fallback" class="qr-fallback">
+                  <div class="qr-pattern" role="img" aria-label="QR code placeholder"></div>
+                  <span class="qr-label">Scan to Enter</span>
+                  <span class="qr-url">114120115-collab.github.io/FINAL-GALLA-kudzai/</span>
+                </div>
+              </div>
+              <p class="instructions" style="text-align:center; margin-top:16px;">Open your phone camera, point it at the code above, and tap the link that appears.</p>
+            </div>
+          </div>
+
+          <!-- Direct Link displayed after QR code -->
+          <div class="access-panel reveal reveal-delay-2">
+            <h3 style="text-align:center; margin-bottom:16px; font-family:var(--font-heading); color:var(--white);">Or Use the Link</h3>
+            <div class="launch-group" style="justify-content:center;">
+              <div class="url-display" id="url-display">https://114120115-collab.github.io/FINAL-GALLA-kudzai/</div>
+              <button class="btn btn-primary" type="button" id="copy-btn">Copy Link</button>
+            </div>
+            <p style="font-size:0.88rem; color:var(--text-dim); margin:0; text-align:center; margin-top:12px;">
+              Open the link in Safari (iOS) or Chrome (Android) and allow camera access to place the portal.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header reveal reveal-delay-1">
+          <span class="section-kicker">Frequently Asked Questions</span>
+          <h2 id="faq-heading">Before You Step Inside</h2>
+          <p>Everything you need to know before entering the portal.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item reveal reveal-delay-2">
+            <button class="faq-button" type="button" aria-expanded="false" aria-controls="faq-1">
+              Do I need to download an app?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel" id="faq-1" hidden>
+              No. It is a WebAR experience that runs directly in your mobile browser — Safari on iPhone or Chrome on Android. No app installation required.
+            </div>
+          </div>
+
+          <div class="faq-item reveal reveal-delay-3">
+            <button class="faq-button" type="button" aria-expanded="false" aria-controls="faq-2">
+              Why does the page ask for camera permission?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel" id="faq-2" hidden>
+              The experience uses your phone camera to detect the floor and place the portal door in your physical space. The camera feed is not stored or shared.
+            </div>
+          </div>
+
+          <div class="faq-item reveal reveal-delay-1">
+            <button class="faq-button" type="button" aria-expanded="false" aria-controls="faq-3">
+              What if the floor isn't detecting?
+              <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-panel" id="faq-3" hidden>
+              Point the camera at a well-lit, textured floor (carpet, wood, tile). Sweep slowly for 2–3 seconds so the plane detection can lock on, then tap to place the door.
+            </div>
+          </div>
+
+          <div class="faq-item reveal reveal-delay-2">
+            <button class="faq-button" type="button" aria-expanded="false" aria-controls="faq-4">
+              Do I need headphones?
+              <div class="faq-icon">+</div>
+            </button>
+            <div class="faq-panel" id="faq-4" hidden>
+              Headphones are recommended for the best audio-guide experience, but the audio will play through your device speaker if headphones are not connected.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CREDITS / FOOTER -->
+  <footer id="credits" aria-labelledby="credits-heading">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand reveal reveal-delay-1">
+          <a href="#hero" class="logo" aria-label="Portal Art Room home">
+            <span class="logo-mark"></span>
+            <span class="logo-text">Portal Art Room<br><span>Anime Character Audio Gallery</span></span>
+          </a>
+          <p>A WebAR audio gallery featuring 31 anime and cartoon characters with guided voice narration.</p>
+        </div>
+
+        <div class="footer-credits reveal reveal-delay-2">
+          <h4 id="credits-heading">Credits &amp; Attribution</h4>
+          <ul>
+            <li><strong>Gallery 3D model:</strong> "Art Gallery" by ALLrounder18 (CGTrader) — <a href="https://www.cgtrader.com/designers/allrounder18" target="_blank" rel="noopener">https://www.cgtrader.com/designers/allrounder18</a></li>
+            <li><strong>Creator:</strong> Kudzai D Kayenda</li>
+            <li><strong>Department:</strong> Foreign Language and Literature</li>
+            <li><strong>Student ID:</strong> 114120115</li>
+            <li><strong>Experience URL:</strong> <a href="https://114120115-collab.github.io/FINAL-GALLA-kudzai/" target="_blank" rel="noopener">https://114120115-collab.github.io/FINAL-GALLA-kudzai/</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:50px; border-top:1px solid var(--panel-border); padding-top:24px; text-align:center; font-size:0.85rem; color:var(--text-dim);">
+        &copy; 2026 Kudzai D Kayenda · Portal Art Room · All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <div id="toast">Link copied to clipboard</div>
+
+<script>
+  /* ==========================================================================
+     MOBILE MENU — fully keyboard accessible
+     ========================================================================== */
+  (function initMobileMenu() {
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('primary-nav');
+
+    toggle.addEventListener('click', function () {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('open');
+    });
+
+    // Close menu when a link is clicked
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        toggle.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('open');
+      });
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        toggle.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('open');
+        toggle.focus();
+      }
+    });
+  })();
+
+  /* ==========================================================================
+     FAQ ACCORDION — accessible with aria-expanded / aria-controls
+     ========================================================================== */
+  (function initFAQ() {
+    document.querySelectorAll('.faq-button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        const panelId = btn.getAttribute('aria-controls');
+        const panel = document.getElementById(panelId);
+
+        // Close all others
+        document.querySelectorAll('.faq-button').forEach(function (other) {
+          other.setAttribute('aria-expanded', 'false');
+          const otherPanel = document.getElementById(other.getAttribute('aria-controls'));
+          if (otherPanel) otherPanel.hidden = true;
+        });
+
+        // Toggle current
+        btn.setAttribute('aria-expanded', String(!expanded));
+        if (panel) panel.hidden = expanded;
+      });
+    });
+  })();
+
+  /* ==========================================================================
+     SCROLL REVEAL — IntersectionObserver
+     ========================================================================== */
+  (function initScrollReveal() {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      observer.observe(el);
+    });
+  })();
+
+  /* ==========================================================================
+     FLOATING PARTICLES in hero
+     ========================================================================== */
+  (function initParticles() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+    const count = 42;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const left = Math.random() * 100;
+      const top = Math.random() * 100;
+      const delay = Math.random() * 8;
+      const dur = 10 + Math.random() * 14;
+      p.style.left = left + '%';
+      p.style.top = top + '%';
+      p.style.animationDelay = delay + 's';
+      p.style.animationDuration = dur + 's';
+      p.style.opacity = 0.3 + Math.random() * 0.4;
+      hero.appendChild(p);
+    }
+  })();
+
+  /* ==========================================================================
+     COVER IMAGE + QR CODE fallbacks
+     ========================================================================== */
+  (function initFallbacks() {
+    const coverImg = document.getElementById('cover-img');
+    const coverFallback = document.getElementById('cover-fallback');
+    if (coverImg && coverFallback) {
+      coverImg.addEventListener('error', function () {
+        coverImg.style.display = 'none';
+        coverFallback.style.display = 'flex';
+      });
+    }
+
+    const qrImg = document.getElementById('qr-img');
+    const qrFallback = document.getElementById('qr-fallback');
+    if (qrImg && qrFallback) {
+      qrImg.addEventListener('error', function () {
+        qrImg.style.display = 'none';
+        qrFallback.style.display = 'flex';
+      });
+    }
+  })();
+
+  /* ==========================================================================
+     COPY LINK WITH TOAST
+     ========================================================================== */
+  (function initCopyLink() {
+    const btn = document.getElementById('copy-btn');
+    const display = document.getElementById('url-display');
+    const toast = document.getElementById('toast');
+    if (!btn || !display || !toast) return;
+
+    btn.addEventListener('click', async function () {
+      const url = display.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(url);
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = 'Copy Link'; }, 1800);
+        toast.classList.add('show');
+        setTimeout(function () { toast.classList.remove('show'); }, 2200);
+      } catch (err) {
+        // Fallback for older browsers
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = 'Copy Link'; }, 1800);
+      }
+    });
+  })();
+
+  /* ==========================================================================
+     BACK TO TOP
+     ========================================================================== */
+  (function initBackToTop() {
+    const btn = document.getElementById('back-to-top');
+    if (!btn) return;
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 300) {
+        btn.classList.add('visible');
+      } else {
+        btn.classList.remove('visible');
+      }
+    });
+    btn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+
+  /* Header scroll shadow */
+  (function initHeaderEffect() {
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 40) {
+        header.style.boxShadow = '0 8px 24px rgba(0,0,0,0.35)';
+      } else {
+        header.style.boxShadow = 'none';
+      }
+    });
+  })();
+</script>
 </body>
 </html>
